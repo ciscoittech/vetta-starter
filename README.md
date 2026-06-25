@@ -14,24 +14,31 @@ curl -fsSL https://openclaw.ai/install.sh | bash
 git clone https://github.com/ciscoittech/vetta-starter.git vetta
 cd vetta
 
-# 3. Install runtime dependencies (no build needed, plugins are pre-built)
-cd plugins/job-search && npm install --production && cd ../..
-cd plugins/applicant-db && npm install --production && cd ../..
+# 3. Link the config so OpenClaw can find it
+mkdir -p ~/.openclaw
+ln -sf $(pwd)/openclaw.json ~/.openclaw/openclaw.json
 
-# 4. Set up your environment
-echo "OPENROUTER_API_KEY=your-key-here" > .env
-echo "SEARXNG_URL=http://localhost:8888" >> .env
+# 4. Set your API key
+export OPENROUTER_API_KEY=your-key-here
 
-# 5. Edit your career profile
+# 5. Install the plugins
+openclaw plugins install ./plugins/job-search
+openclaw plugins install ./plugins/humanizer
+openclaw plugins install ./plugins/applicant-db
+cd ~/.openclaw/extensions/job-search && npm install --omit=dev && cd ~/vetta
+cd ~/.openclaw/extensions/applicant-db && npm install --omit=dev && npm approve-scripts better-sqlite3 && cd ~/vetta
+
+# 6. Edit your career profile
 # Open skills/career-profile/SKILL.md and fill in your experience
 
-# 6. Start the gateway
+# 7. Start the gateway
+openclaw config set gateway.mode local
 openclaw gateway
 ```
 
 Then type `find senior engineer jobs in remote` and watch it work.
 
-Plugins are **pre-built** so you don't need TypeScript or a build step. Just install runtime dependencies and run. The humanizer plugin has zero runtime dependencies.
+Plugins are **pre-built** so you don't need TypeScript or a build step. The `openclaw plugins install` command registers each plugin with the runtime; the `npm install` steps pull in runtime dependencies for the two plugins that need them. The humanizer plugin has zero runtime dependencies.
 
 ## What's Inside
 
@@ -63,7 +70,11 @@ vetta-starter/
 
 The first thing to do is edit `skills/career-profile/SKILL.md` with your own experience, skills, and preferences. Everything else adapts automatically -- the job scanner scores matches against your profile, the application generator pulls accomplishments from your experience, and the feedback analyst tracks what works for you.
 
-If you're running your own SearXNG instance, set `SEARXNG_URL` in your `.env` file.
+If you're running your own SearXNG instance, export the URL before starting the gateway:
+
+```bash
+export SEARXNG_URL=http://localhost:8888
+```
 
 ## The Framework
 
