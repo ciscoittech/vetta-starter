@@ -1,0 +1,71 @@
+{
+  "agents": {
+    "defaults": {
+      "workspace": "./vetta",
+      "model": {
+        "primary": "openrouter/deepseek/deepseek-v4-flash"
+      },
+      "skills": [
+        "router",
+        "career-profile",
+        "job-scanner",
+        "application",
+        "cover-letter-judge",
+        "copy-style",
+        "feedback-analyst"
+      ]
+    },
+    "list": [
+      {
+        "id": "main",
+        "identity": {
+          "name": "Vetta",
+          "theme": "job search and application system"
+        }
+      }
+    ]
+  },
+  "models": {
+    "mode": "merge",
+    "providers": {
+      "openrouter": {
+        "baseUrl": "https://openrouter.ai/api/v1",
+        "apiKey": "${OPENROUTER_API_KEY}",
+        "api": "openai-completions",
+        "models": [
+          {
+            "id": "deepseek/deepseek-v4-flash",
+            "name": "DeepSeek V4 Flash",
+            "reasoning": false,
+            "input": ["text"],
+            "cost": {
+              "input": 0.0001,
+              "output": 0.0003
+            },
+            "contextWindow": 128000,
+            "maxTokens": 8192
+          }
+        ]
+      }
+    }
+  },
+  "plugins": {
+    "enabled": true,
+    "load": {
+      "paths": [
+        "./plugins/job-search",
+        "./plugins/humanizer",
+        "./plugins/applicant-db"
+      ]
+    }
+  },
+  "skills": {
+    "load": {
+      "extraDirs": ["./skills"]
+    }
+  },
+  "gateway": {
+    "bind": "loopback",
+    "port": 18789
+  }
+}

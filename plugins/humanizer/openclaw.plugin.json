@@ -1,0 +1,23 @@
+{
+  "id": "humanizer",
+  "name": "Humanizer",
+  "description": "Static rubric checking for AI tells in application materials.",
+  "version": "1.0.0",
+  "configSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "minScore": {
+        "type": "number",
+        "default": 60,
+        "description": "Minimum score to pass humanization check"
+      }
+    }
+  },
+  "activation": {
+    "onStartup": true
+  },
+  "contracts": {
+    "tools": ["check_humanization"]
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "id": "job-search",
+  "name": "Job Search",
+  "description": "Search for job listings via SearXNG and manage TTL expiration.",
+  "version": "1.0.0",
+  "configSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "searxngUrl": {
+        "type": "string",
+        "description": "URL of the SearXNG instance to query for job listings"
+      },
+      "defaultTtlDays": {
+        "type": "number",
+        "default": 60,
+        "description": "Days before a job listing is marked as expired"
+      },
+      "maxResults": {
+        "type": "number",
+        "default": 25,
+        "description": "Maximum number of results to return per search"
+      }
+    }
+  },
+  "activation": {
+    "onStartup": true
+  },
+  "contracts": {
+    "tools": ["search_jobs", "expire_stale_jobs"]
+  }
+}
